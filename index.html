@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Networking & Fiber for Traffic Signals — Course</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <div>
+        <h1>Guided — Networking & Fiber for Traffic Systems</h1>
+        <p class="muted">Interactive course: networking, fiber, cabinets, controllers, ATMS simulator, signal timing sandbox.</p>
+      </div>
+      <nav>
+        <a href="#tracks">Tracks</a>
+        <a href="#resources">Resources</a>
+        <a href="#atms">ATMS Simulator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tracks" class="card">
+      <h2>Guided Tracks</h2>
+      <p class="muted">Choose a learning path — each module follows Watch → Apply → Test.</p>
+
+      <div class="grid cols-3">
+        <div class="module-card">
+          <h3>Networking Foundations</h3>
+          <p>IP, switching, VLANs, packet flow, Wireshark basics.</p>
+          <button data-open="mod-foundations">Open</button>
+        </div>
+
+        <div class="module-card">
+          <h3>Field & Fiber Applications</h3>
+          <p>Fiber connectors, OTDR basics, cabinet wiring, SFPs.</p>
+          <button data-open="mod-field">Open</button>
+        </div>
+
+        <div class="module-card">
+          <h3>Traffic Ops & Signal Design</h3>
+          <p>NTCIP, ATMS concepts, TSP, preemption, signal timing.</p>
+          <button data-open="mod-trafficops">Open</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="module-area" class="card hidden">
+      <button id="back-to-tracks" class="link">← Back to tracks</button>
+      <div id="module-content"></div>
+    </section>
+
+    <section id="resources" class="card">
+      <h2>Curated Resources & Manuals</h2>
+      <ul>
+        <li><a href="https://ops.fhwa.dot.gov/publications/fhwahop08024/fhwa_hop_08_024.pdf" target="_blank">FHWA Traffic Signal Timing Manual (PDF)</a></li>
+        <li><a href="https://mutcd.fhwa.dot.gov/" target="_blank">MUTCD — Signal Control</a></li>
+        <li><a href="https://online.trafficware.com/ATMS/Manuals/2.15.0/en/ATMS.now%20User%20Guide.pdf" target="_blank">ATMS.now User Guide (Trafficware)</a></li>
+        <li><a href="https://support.gridsmart.com/support/solutions/folders/69000655065" target="_blank">GridSmart — ATMS Basics videos</a></li>
+      </ul>
+
+      <h3>Recommended YouTube creators</h3>
+      <div class="creator-grid">
+        <a href="https://www.youtube.com/@RaidOwl" target="_blank">RaidOwl</a>
+        <a href="https://www.youtube.com/@christianlempa" target="_blank">Christian Lempä</a>
+        <a href="https://www.youtube.com/@ServeTheHomeVideo" target="_blank">ServeTheHome</a>
+        <a href="https://www.youtube.com/@TechnoTim" target="_blank">TechnoTim</a>
+        <a href="https://www.youtube.com/@NetworkChuck" target="_blank">NetworkChuck</a>
+        <a href="https://www.youtube.com/@davidbombal" target="_blank">David Bombal</a>
+      </div>
+    </section>
+
+    <section id="atms" class="card">
+      <h2>ATMS Simulator (training)</h2>
+      <p class="muted">A simple fictional ATMS UI for practice: add controllers, ping, toggle online/offline, change timing plans, and view event logs.</p>
+
+      <div class="atms-grid">
+        <div class="atms-left">
+          <div class="subcard">
+            <h3>Controllers</h3>
+            <div id="controller-list"></div>
+
+            <h4>Add Controller</h4>
+            <div class="form-row">
+              <input id="c-id" placeholder="Controller ID (C-200)">
+              <select id="c-type"><option>TS-2</option><option>TS-1</option></select>
+              <input id="c-ip" placeholder="IP (10.10.1.200)">
+              <button id="btn-add">Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="atms-right">
+          <div class="subcard">
+            <h3>Details / Controls</h3>
+            <div id="controller-details">Select a controller to view details.</div>
+          </div>
+
+          <div class="subcard">
+            <h3>Event Log</h3>
+            <div id="event-log" class="logbox"></div>
+            <button id="btn-clear-log" class="small">Clear Log</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sandbox" class="card">
+      <h2>Signal Timing Sandbox</h2>
+      <p class="muted">Lean timing calculator — adjust cycle length and greens to see splits.</p>
+      <div class="sandbox">
+        <label>Cycle length (s): <input id="cycle" type="number" value="80"></label>
+        <div id="greens">
+          <label>Approach A1: <input class="green" data-idx="0" type="number" value="25"></label>
+          <label>Approach A2: <input class="green" data-idx="1" type="number" value="20"></label>
+          <label>Approach A3: <input class="green" data-idx="2" type="number" value="20"></label>
+          <label>Approach A4: <input class="green" data-idx="3" type="number" value="15"></label>
+        </div>
+        <button id="btn-calc">Calculate</button>
+        <div id="sandbox-results" class="muted"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Course prototype • Use for internal training • Built for GitHub Pages</small>
+    </div>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
